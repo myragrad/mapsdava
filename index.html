@@ -35,10 +35,18 @@ input[type=color]{width:100%;height:38px;border:1.5px solid var(--ln);border-rad
 .file{position:relative;overflow:hidden;display:inline-block;text-align:center}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.file:focus-within{outline:3px solid #2F7DE1}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 hr{border:0;border-top:1px solid var(--ln);margin:2px 0;width:100%}
-#msg{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#15231D;color:#fff;border-radius:9px;padding:12px 18px 10px;max-width:92%;font-size:14.5px;z-index:5}
+#msg{pointer-events:none;position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#15231D;color:#fff;border-radius:9px;padding:12px 18px 10px;width:max-content;max-width:92%;font-size:14.5px;z-index:12}
 body.drag #stage::after{content:'Lepas file di sini';position:absolute;inset:0;border:3px dashed var(--sign);border-radius:12px;background:rgba(223,230,226,.92);display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--sign)}
 progress{width:100%;height:12px;accent-color:var(--sign)}video{width:100%;max-height:380px;border-radius:8px;background:#000}
 details summary{cursor:pointer;font-weight:700;font-size:14px}details ol{margin:8px 0;padding-left:20px;color:var(--mute);font-size:14px}details li{margin:4px 0}
+.hl{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px;padding:8px 4px}
+.hc .row2{display:flex;gap:12px;flex-wrap:wrap}
+#tut{width:min(680px,94vw);padding:0 26px 26px}#tut h3{font-size:18px;margin:26px 0 6px}#tut p{margin:0 0 8px;max-width:62ch}.th{position:sticky;top:0;background:var(--pan);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 10px;z-index:1}#tut .row{margin-top:20px}
+.seg2{display:flex;background:#E3EAE6;border-radius:9px;padding:3px;margin:14px 0 6px}.seg2 button{flex:1;border:0;background:none;border-radius:7px;padding:11px 4px 9px;cursor:pointer}.seg2 button[aria-pressed=true]{background:var(--sign);color:#fff;font-weight:700}
+.st{list-style:none;counter-reset:n;margin:0;padding:0}.st li{counter-increment:n;display:grid;grid-template-columns:34px 1fr 210px;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--ln)}.st li::before{content:counter(n);background:var(--sign);color:#fff;font-weight:800;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;padding-top:3px;align-self:start}.st b{font-size:16px}#tut .st p{margin:3px 0 0;color:var(--mute);font-size:14px}
+.mock{border:1.5px solid var(--ln);border-radius:12px;background:#fff;padding:5px;font-size:13px}.mock span{display:block;padding:7px 10px 5px;color:#7C8B84;border-radius:7px}.mock .on{background:var(--mark);color:#1F1700;font-weight:700}
+dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0;color:var(--mute)}
+@media(max-width:560px){.st li{grid-template-columns:34px 1fr}.st .mock{grid-column:2}#tut{padding:0 18px 20px}}
 #gohome{background:none;border:0;color:#fff;font-size:24px;font-weight:800;line-height:1;padding:4px 0 0;cursor:pointer}
 body.home{display:block;overflow:auto;background:var(--sign)}body.home>header,body.home>main,body.home>aside{display:none}body:not(.home) #home{display:none}
 #home{min-height:100dvh;padding:18px;display:flex;color:#fff}.sign{flex:1;border:3px solid #fff;border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 72px;align-items:center;padding:40px 72px}
@@ -51,7 +59,11 @@ body.home.drag .dz{background:var(--sign2);border-color:var(--mark)}
 .x{border:0;background:none;cursor:pointer;color:var(--mute);font-size:14px;padding:6px;text-decoration:underline}.x:hover{color:var(--ink)}
 .sb{justify-content:space-between}.nw{flex-wrap:nowrap}.end{justify-content:flex-end}.tip{background:#FFF1C9;border-radius:9px;padding:9px 12px;font-size:14px;display:flex;gap:10px;align-items:center}.tip span{flex:1}
 #stops li.leg{grid-template-columns:20px 1fr auto;font-size:13px;color:var(--mute)}#stops li.leg i{justify-self:center;width:3px;height:36px;border-radius:2px;background:#A9BDB3}#stops li.leg select{min-height:34px;padding:5px 8px 3px;font-size:14px;color:var(--ink);background:#EEF3F0}#stops li.leg.ed select{background:#FFF1C9;border-color:#D9A915}
-#msg button{margin-left:12px;border:0;border-radius:6px;padding:6px 11px 4px;background:var(--mark);color:#1F1700;font-weight:700;cursor:pointer}
+#stops li.leg .plus,#stops li.end .plus{width:24px;height:24px;margin-left:-2px;border:0;border-radius:50%;background:var(--sign);color:#fff;font-weight:700;font-size:17px;line-height:1;padding:2px 0 0;cursor:pointer;position:relative}.plus::after{content:'';position:absolute;inset:-8px}.plus:hover{background:var(--mark)!important;color:#1F1700!important}
+#stops li.end{grid-template-columns:20px 1fr;font-size:13px;color:var(--mute)}#stops li.end .x{justify-self:start;text-align:left;font-size:13px}
+#stops .ins li{display:block}#stops li.ins{display:block;background:#fff;border:1.5px solid var(--sign);border-radius:10px;padding:10px}.ins ul{list-style:none;margin:4px 0 0;padding:0}.ins ul button,#pres button{font-size:14px}.ins ul button{width:100%;text-align:left;border:0;background:none;border-bottom:1px solid var(--ln);padding:8px 4px 6px;cursor:pointer}.ins ul button:hover{background:#E3EAE6}.ins small{display:block;color:var(--mute)}.ins .row{justify-content:space-between;margin-top:4px}
+#te{position:absolute;z-index:4;background:var(--pan);border-radius:10px;padding:12px;box-shadow:0 10px 30px rgba(0,20,12,.45);width:290px}#te textarea{margin-top:6px}#te .row{margin-top:8px;justify-content:space-between}#te .note{font-size:13px}
+#msg button{pointer-events:auto;margin-left:12px;border:0;border-radius:6px;padding:6px 11px 4px;background:var(--mark);color:#1F1700;font-weight:700;cursor:pointer}
 dialog{border:0;border-radius:14px;padding:22px;width:min(580px,94vw);max-height:94dvh;overflow:auto;background:var(--pan);color:var(--ink)}dialog::backdrop{background:rgba(6,30,19,.6)}dialog form{display:flex;flex-direction:column;gap:13px}dialog h2{margin:0;font-size:22px;font-weight:800}
 .pm{position:relative}#pcv{display:block;width:100%;border-radius:10px;cursor:grab;touch-action:none}#pcv:active{cursor:grabbing}.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-98%);pointer-events:none}.zm{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.zm .btn{width:38px;padding:7px 0 5px;font-size:18px}
 #pres{list-style:none;margin:0;padding:0;max-height:170px;overflow:auto}#pres button{width:100%;text-align:left;border:0;background:none;border-bottom:1px solid var(--ln);padding:9px 6px 7px;cursor:pointer}#pres button:hover{background:#E3EAE6}#pres small{display:block;color:var(--mute)}
@@ -59,13 +71,12 @@ dialog{border:0;border-radius:14px;padding:22px;width:min(580px,94vw);max-height
 </style></head><body class="home">
 <div id="home"><div class="sign"><div class="hc"><b class="lg">Jejak</b><h1>Selamat datang. Mau mengenang perjalanan yang mana?</h1><p>Buka Linimasa Google Maps kamu, lalu jadikan video perjalanan dengan gayamu sendiri.</p>
 <div class="dz"><label class="btn file big">Pilih file Linimasa<input id="json" type="file" accept=".json,application/json" multiple></label><p>Atau seret file ke sini. Bisa beberapa sekaligus, nanti digabung otomatis sesuai tanggal.</p></div>
-<button class="btn ghost" id="back" hidden>Lanjut mengedit</button>
-<details><summary>Cara mengambil file Linimasa</summary><ol><li>Android: buka Setelan HP, Lokasi, Layanan lokasi, Linimasa, lalu Ekspor data Linimasa.</li><li>iPhone: buka Google Maps, Setelan, Lokasi &amp; privasi, lalu Ekspor data Linimasa.</li><li>Pindahkan file-nya ke perangkat ini. Ekspor lama dari Google Takeout juga bisa dibuka.</li></ol></details>
+<div class="row2"><button class="btn ghost" id="back" hidden>Lanjut mengedit</button><button class="btn ghost tutb">Cara ambil file Linimasa</button></div>
 <p class="pv">File dibaca di browser ini dan tidak diunggah.</p></div>
 <figure><canvas id="hcv" width="540" height="960" role="img" aria-label="Contoh video perjalanan"></canvas><figcaption>Contoh hasil video</figcaption></figure></div></div>
 <header><button id="gohome" aria-label="Kembali ke beranda">Jejak</button><p id="hsub"></p>
-<label class="btn file">Tambah file<input id="json2" type="file" accept=".json,application/json" multiple></label></header>
-<main><div id="stage"><canvas id="cv" role="img" aria-label="Pratinjau video perjalanan"></canvas><div id="msg" role="status" hidden></div></div>
+<button class="hl tutb">Cara ambil file</button><label class="btn file">Tambah file<input id="json2" type="file" accept=".json,application/json" multiple></label></header>
+<main><div id="stage"><canvas id="cv" role="img" aria-label="Pratinjau video perjalanan"></canvas><div id="te" hidden><label class="f"><span></span><textarea rows="2"></textarea></label><p class="note"></p><div class="row"><button class="x">Hapus teks</button><button class="btn q">Selesai</button></div></div><div id="msg" role="status" hidden></div></div>
 <div id="bar"><button class="btn" id="play" aria-label="Putar"></button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posisi video"><span id="clock"></span></div></main>
 <aside><nav role="tablist"></nav>
 <section class="tab" data-t="Rute">
@@ -73,8 +84,8 @@ dialog{border:0;border-radius:14px;padding:22px;width:min(580px,94vw);max-height
  <div class="f"><span>File Linimasa</span><ul id="files"></ul></div>
  <label class="f" id="tripf"><span>Perjalanan yang terdeteksi</span><select id="trip"></select></label>
  <div class="two"><label class="f"><span>Dari</span><input type="date" id="d0"></label><label class="f"><span>Sampai</span><input type="date" id="d1"></label></div>
- <div class="f"><span>Perhentian</span><p class="note">Centang untuk ditampilkan, ubah namanya, atau tambahkan foto. Di antara dua tempat, kamu bisa mengganti armadanya.</p>
- <div class="row sb"><label class="ck"><input type="checkbox" id="all"><span id="alln">Pilih semua</span></label><button class="btn q" id="addp">Tambah tempat</button></div><div id="fast" class="tip" hidden><span></span><button class="btn q">Perpanjang</button></div><ul id="stops"></ul></div><input type="file" id="phf" accept="image/*" hidden>
+ <div class="f"><span>Perhentian</span><p class="note">Centang untuk ditampilkan, ubah namanya, atau tambahkan foto. Di antara dua tempat, ganti armadanya atau tekan + untuk menyisipkan tempat baru.</p>
+ <div class="row sb"><label class="ck"><input type="checkbox" id="all"><span id="alln">Pilih semua</span></label><button class="btn q" id="addp">Tambah lewat peta</button></div><div id="fast" class="tip" hidden><span></span><button class="btn q">Perpanjang</button></div><ul id="stops"></ul></div><input type="file" id="phf" accept="image/*" hidden>
  <hr> <p class="note">File Linimasa dibaca di browser ini dan tidak diunggah. Saat peta dimuat, penyedia peta hanya menerima permintaan ubin untuk area yang tampil. Pencarian tempat mengirim kata yang kamu cari ke Photon. Pilih peta Polos agar peta tidak memakai internet.</p>
 </section>
 <section class="tab" data-t="Tampilan" hidden>
@@ -90,17 +101,25 @@ dialog{border:0;border-radius:14px;padding:22px;width:min(580px,94vw);max-height
  <label class="f" id="emf"><span>Emoji</span><input type="text" data-k="emoji" maxlength="8"></label>
  <div id="mpf"><label class="btn q file">Pilih foto penanda<input type="file" accept="image/*" id="mimg"></label></div>
  <label class="f"><span>Ukuran penanda</span><input type="range" min="30" max="150" data-k="msize"></label>
+ <div class="two" id="stf"><label class="f"><span>Warna stroke</span><input type="color" data-k="stc"></label><label class="f"><span>Tebal stroke</span><input type="range" min="0" max="18" data-k="stw"></label></div>
 </section>
 <section class="tab" data-t="Teks" hidden>
+ <p class="note">Kamu juga bisa klik teks langsung di pratinjau untuk mengubahnya.</p>
  <label class="f"><span>Judul</span><textarea rows="2" data-k="title"></textarea></label>
- <label class="f"><span>Baris kedua</span><input type="text" data-k="sub"></label>
- <label class="f"><span>Kalimat penutup</span><input type="text" data-k="close"></label>
+ <label class="f"><span>Baris kedua</span><textarea rows="1" data-k="sub"></textarea></label>
+ <div class="two"><label class="f"><span>Kiri bawah</span><input type="text" data-k="dateTxt"></label><label class="f"><span>Kanan bawah</span><input type="text" data-k="kmTxt"></label></div>
+ <p class="note">Kode yang berubah sendiri selama video: {tanggal}, {hari}, {bulan}, {tahun}, {km}. Misalnya “Hari ke-{hari}”.</p>
+ <label class="f"><span>Kalimat penutup</span><textarea rows="2" data-k="close"></textarea></label>
+ <label class="f"><span>Ringkasan penutup</span><textarea rows="2" data-k="stat"></textarea></label>
+ <button class="btn q" id="autot">Isi ulang teks otomatis</button><hr>
  <div class="two"><label class="f"><span>Font</span><select data-k="font"><option>Overpass</option><option>DM Serif Display</option><option>Anton</option><option>Caveat</option><option>Space Mono</option></select></label><label class="f"><span>Warna teks</span><input type="color" data-k="text"></label></div>
  <div class="two"><label class="f"><span>Bayangan teks</span><input type="color" data-k="scrim"></label><label class="f"><span>Ukuran judul</span><input type="range" min="50" max="200" data-k="tsize"></label></div>
+ <div class="two"><label class="f"><span>Ukuran baris kedua</span><input type="range" min="20" max="90" data-k="ssize"></label><label class="f"><span>Ukuran penutup</span><input type="range" min="30" max="130" data-k="csize"></label></div>
+ <label class="f"><span>Ukuran tanggal, jarak, dan ringkasan</span><input type="range" min="24" max="100" data-k="isize"></label>
  <div class="f"><span>Posisi teks</span><div class="seg" data-k="align"><button data-v="left">Kiri</button><button data-v="center">Tengah</button><button data-v="right">Kanan</button></div></div>
  <hr><label class="ck"><input type="checkbox" data-k="labels">Nama tempat di peta</label>
  <label class="f"><span>Ukuran nama tempat</span><input type="range" min="18" max="60" data-k="lsize"></label>
- <label class="ck"><input type="checkbox" data-k="sdate">Tanggal berjalan</label><label class="ck"><input type="checkbox" data-k="skm">Jarak tempuh</label><label class="ck"><input type="checkbox" data-k="stats">Ringkasan di akhir</label>
+ <label class="ck"><input type="checkbox" data-k="sdate">Teks kiri bawah</label><label class="ck"><input type="checkbox" data-k="skm">Teks kanan bawah</label><label class="ck"><input type="checkbox" data-k="stats">Ringkasan penutup</label>
  <hr><div class="row"><label class="btn q file">Tambah logo<input type="file" accept="image/*" id="logo"></label><button class="btn q" id="nologo" hidden>Hapus logo</button></div>
  <label class="f" id="lgf" hidden><span>Ukuran logo</span><input type="range" min="30" max="220" data-k="lgsize"></label>
 </section>
@@ -121,6 +140,14 @@ dialog{border:0;border-radius:14px;padding:22px;width:min(580px,94vw);max-height
  <div id="done" class="f" hidden><video controls playsinline></video><a class="btn" style="text-align:center;text-decoration:none">Unduh video</a></div>
  <hr><button class="btn q" id="shot">Simpan frame ini sebagai gambar</button><button class="btn q" id="reset">Kembalikan semua gaya ke awal</button>
 </section></aside>
+<dialog id="tut" aria-labelledby="tt"><div class="th"><h2 id="tt">Cara ambil file Linimasa</h2><button class="x" id="tx">Tutup</button></div>
+<p class="note">Filenya diambil dari HP yang dipakai saat bepergian. Linimasa tidak lagi bisa dibuka dari komputer.</p>
+<div class="seg2" role="group" aria-label="Jenis HP"><button data-o="a">Android</button><button data-o="i">iPhone</button></div>
+<div data-p="a"><ol class="st"><li><div><b>Buka Setelan HP, lalu pilih Lokasi</b><p>Yang dibuka Setelan HP, bukan aplikasi Google Maps. Kalau susah dicari, ketik “lokasi” di kolom pencarian Setelan.</p></div><div class="mock" aria-hidden="true"><span class="">Notifikasi</span><span class="on">Lokasi</span><span class="">Keamanan</span></div></li><li><div><b>Pilih Layanan lokasi</b><p>Di sebagian merek HP letaknya agak ke bawah.</p></div><div class="mock" aria-hidden="true"><span class="">Izin aplikasi</span><span class="on">Layanan lokasi</span></div></li><li><div><b>Pilih Linimasa</b><p>Kalau ada lebih dari satu akun Google, pastikan akun yang dipakai sudah benar.</p></div><div class="mock" aria-hidden="true"><span class="">Akurasi lokasi</span><span class="on">Linimasa</span><span class="">Berbagi lokasi</span></div></li><li><div><b>Ketuk Ekspor data Linimasa, lalu Lanjutkan</b><p>HP mungkin meminta PIN, pola, atau sidik jari dulu.</p></div><div class="mock" aria-hidden="true"><span class="on">Ekspor data Linimasa</span><span class="">Hapus data Linimasa</span></div></li><li><div><b>Pilih folder, lalu Simpan</b><p>Pilih folder Download supaya gampang dicari. Nama filenya Linimasa.json atau Timeline.json.</p></div><div class="mock" aria-hidden="true"><span class="">Download</span><span class="on">Simpan</span></div></li></ol></div><div data-p="i" hidden><ol class="st"><li><div><b>Buka Google Maps, lalu ketuk foto profil</b><p>Foto profil ada di kanan atas.</p></div><div class="mock" aria-hidden="true"><span class="">Profil kamu</span><span class="">Linimasa Anda</span><span class="on">Setelan</span></div></li><li><div><b>Pilih Setelan, lalu Lokasi &amp; privasi</b><p>Di sebagian versi aplikasi, menu ini bernama Konten pribadi.</p></div><div class="mock" aria-hidden="true"><span class="">Navigasi</span><span class="on">Lokasi &amp; privasi</span><span class="">Notifikasi</span></div></li><li><div><b>Ketuk Ekspor data Linimasa</b><p>Tunggu sampai lembar bagikan muncul.</p></div><div class="mock" aria-hidden="true"><span class="">Hapus otomatis</span><span class="on">Ekspor data Linimasa</span></div></li><li><div><b>Pilih Simpan ke File</b><p>Pilih folder, lalu ketuk Simpan. Nama filenya location-history.json atau Timeline.json.</p></div><div class="mock" aria-hidden="true"><span class="">AirDrop</span><span class="on">Simpan ke File</span></div></li></ol></div>
+<h3>Pindahkan ke laptop</h3><p>Kirim filenya ke diri sendiri lewat WhatsApp sebagai dokumen, unggah ke Google Drive, atau pakai AirDrop dari iPhone ke Mac. Kalau aplikasi ini dibuka di HP yang sama, langsung pilih saja filenya.</p>
+<h3>Kalau datanya cuma beberapa bulan</h3><p>Biasanya karena hapus otomatis aktif, jadi catatan lama terhapus sendiri. Untuk mengubahnya, buka Google Maps, foto profil, <b>Linimasa Anda</b>, tombol titik tiga, <b>Setelan lokasi &amp; privasi</b>, lalu <b>Hapus otomatis Linimasa</b>. Pilih 36 bulan atau matikan.</p><p>Perubahan ini berlaku untuk data ke depan. Data yang sudah terhapus hanya bisa kembali kalau pencadangan Linimasa pernah dinyalakan. Punya file ekspor lama? Pilih semuanya sekaligus di sini, nanti digabung.</p>
+<h3>Kalau ada kendala</h3><dl><dt>Menu Linimasa tidak ada</dt><dd>Perbarui Google Maps, lalu cek lagi. Letak dan nama menu bisa sedikit berbeda di tiap HP.</dd><dt>File kosong atau 0 KB</dt><dd>Belum ada data yang tercatat di HP itu. Coba HP lama, atau pastikan akun Google-nya benar.</dd><dt>File tidak ketemu</dt><dd>Android: buka folder Download, lalu pilih yang terbaru kalau ada beberapa. iPhone: buka aplikasi File, lalu cari “location-history” atau “Timeline”.</dd></dl>
+<div class="row end"><button class="btn" id="tp">Pilih file Linimasa</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><form method="dialog"><h2 id="dt">Tambah tempat</h2>
 <div class="row nw"><input type="text" id="pq" placeholder="Nama tempat atau koordinat" aria-label="Cari tempat"><button type="button" class="btn q" id="pgo">Cari</button></div><ul id="pres"></ul>
 <div class="pm"><canvas id="pcv" width="1040" height="560" tabindex="0" role="img" aria-label="Peta. Geser peta sampai pin berada di tempat yang dimaksud."></canvas><svg class="pin" width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43C17 43 32 27 32 16A15 15 0 1 0 2 16C2 27 17 43 17 43Z" fill="#FFC72C" stroke="#15231D" stroke-width="2.5"/><circle cx="17" cy="16" r="5" fill="#15231D"/></svg><div class="zm"><button type="button" class="btn q" id="zi" aria-label="Perbesar">+</button><button type="button" class="btn q" id="zo" aria-label="Perkecil">−</button></div></div>
@@ -2258,7 +2285,15 @@ const mix=(a,b,t)=>{a=hex(a);b=hex(b);return'#'+a.map((v,i)=>Math.round(lerp(v,b
 const lum=h=>{const c=hex(h);return(c[0]*.299+c[1]*.587+c[2]*.114)/255};
 const DAYC=['#FFC72C','#4CC9A6','#FF7A59','#6FA8FF','#E48BE0','#B7D94C','#FFA3A3','#59D6E8'];
 function fitText(g,txt,font,size,maxW,maxL){for(;;size*=.93){g.font=font(size);const L=[];for(const para of txt.split('\n')){let c='';for(const w of para.split(' ')){const q=c?c+' '+w:w;if(c&&g.measureText(q).width>maxW){L.push(c);c=w}else c=q}L.push(c)}if((L.length<=maxL&&L.every(l=>g.measureText(l).width<=maxW))||size<14)return{L,size}}}
+/* ikon dengan garis tepi mengikuti bentuknya */
+const STK=new Map();
+function sticker(ch,sz,col,w){const k=[ch,sz=Math.round(sz),col,w=Math.round(w)].join('|');let c=STK.get(k);if(c)return c;const n=Math.ceil(sz*1.5+w*2+4),mk=()=>{const q=document.createElement('canvas');q.width=q.height=n;return q},e=mk(),x=e.getContext('2d');
+  x.font=`${sz}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.textAlign='center';x.textBaseline='alphabetic';const m=x.measureText(ch);x.fillText(ch,n/2+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,n/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+  c=mk();const y=c.getContext('2d');if(w>0){const s=mk(),z=s.getContext('2d');z.drawImage(e,0,0);z.drawImage(e,0,0);z.globalCompositeOperation='source-in';z.fillStyle=col;z.fillRect(0,0,n,n);const N=Math.max(24,w*4);for(const r of[w,w*.5])for(let i=0;i<N;i++)y.drawImage(s,Math.cos(i/N*6.2832)*r,Math.sin(i/N*6.2832)*r)}
+  y.drawImage(e,0,0);if(STK.size>60)STK.clear();STK.set(k,c);return c}
+const fillTpl=(s,o)=>s.replace(/\{(tanggal|hari|bulan|tahun|km)\}/gi,(_,k)=>o[k.toLowerCase()]);
 function render(g,F,S,t,pend){
+  const hits=F.hits=[],hit=(k,al,ax,y0,y1,w,s)=>hits.push({k,s,x:al==='left'?ax:al==='right'?ax-w:ax-w/2,y:y0,w,h:y1-y0});
   const{W,H,u,R}=F,cam=F.cam(t),sc=256*2**cam.z,px=x=>(x-cam.x)*sc+W/2,py=y=>(y-cam.y)*sc+H/2,ink=S.text,halo=S.scrim;
   g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;drawMap(g,W,H,cam,S,pend);
   const head=headAt(R.P,F.sAt(t)),P=R.P,lw=S.width*u,done=t>F.T-F.outro;
@@ -2278,7 +2313,7 @@ function render(g,F,S,t,pend){
   const lg=(y0,y1,a)=>{const q=g.createLinearGradient(0,y0,0,y1);q.addColorStop(0,rgba(halo,a));q.addColorStop(.45,rgba(halo,a*.72));q.addColorStop(1,rgba(halo,0));g.fillStyle=q;g.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0))};
   const pt=H>W?H*.27:H*.36;lg(0,pt,.86);lg(H,H-pt,.86);
   /* titik & nama tempat */
-  const font=(w,s,f=S.font)=>`${w} ${s}px "${f}"`,mk=(!done||t<F.T-F.outro+.5)?[px(head.x),py(head.y),S.msize*u*(S.marker==='dot'?.45:.75)]:null,boxes=mk?[[mk[0]-mk[2],mk[1]-mk[2],mk[2]*2,mk[2]*2]]:[],seen=new Set();
+  const font=(w,s,f=S.font)=>`${w} ${s}px "${f}"`,mk=(!done||t<F.T-F.outro+.5)?[px(head.x),py(head.y),S.msize*u*(S.marker==='dot'?.45:S.marker==='photo'?.75:.66)]:null,boxes=mk?[[mk[0]-mk[2],mk[1]-mk[2],mk[2]*2,mk[2]*2]]:[],seen=new Set();
   const cur=R.stops.filter(s=>s.on&&t>=s.at-.05).reverse();
   for(const s of cur){if(seen.has(s.key))continue;seen.add(s.key);const x=px(s.x),y=py(s.y);if(x<-200||x>W+200||y<-50||y>H+50)continue;
     let at=s.at;for(const o of R.stops)if(o.on&&o.key===s.key&&o.at<at)at=o.at;
@@ -2286,28 +2321,28 @@ function render(g,F,S,t,pend){
     if(!S.labels||!s.name)continue;const fs=S.lsize*u;g.font=font(700,fs,S.font==='Anton'||S.font==='DM Serif Display'?'Overpass':S.font);const w=g.measureText(s.name).width+fs*1.1,h=fs*1.65,gap=mk&&Math.hypot(mk[0]-x,mk[1]-y)<mk[2]?mk[2]+10*u:22*u;
     const opt=[[x-w/2,y-gap-h],[x-w/2,y+gap],[x+gap,y-h/2],[x-gap-w,y-h/2]];let b=null;
     for(const o of opt){const q=[clamp(o[0],14*u,W-w-14*u),o[1],w,h];if(q[1]<10||q[1]+h>H-10)continue;if(Math.abs(q[0]-o[0])>w*.45)continue;if(boxes.every(c=>q[0]+w+5<c[0]||c[0]+c[2]+5<q[0]||q[1]+h+4*u<c[1]||c[1]+c[3]+4*u<q[1])){b=q;break}}
-    if(!b)continue;boxes.push(b);g.globalAlpha=e;g.fillStyle=ink;g.beginPath();g.roundRect(b[0],b[1],w,h,h*.28);g.fill();g.fillStyle=lum(ink)>.5?mix(halo,'#000000',.35):'#ffffff';g.textAlign='center';g.textBaseline='middle';g.fillText(s.name,b[0]+w/2,b[1]+h*.54);g.globalAlpha=1}
+    if(!b)continue;boxes.push(b);hits.push({k:'stop',s,x:b[0],y:b[1],w,h});g.globalAlpha=e;g.fillStyle=ink;g.beginPath();g.roundRect(b[0],b[1],w,h,h*.28);g.fill();g.fillStyle=lum(ink)>.5?mix(halo,'#000000',.35):'#ffffff';g.textAlign='center';g.textBaseline='middle';g.fillText(s.name,b[0]+w/2,b[1]+h*.54);g.globalAlpha=1}
   /* penanda */
   if(!done||t<F.T-F.outro+.8){const x=px(head.x),y=py(head.y),sz=S.msize*u;g.globalAlpha=done?1-smooth((t-F.T+F.outro)/.8):1;
     if(S.marker==='dot'){const pl=(t*1.1)%1;g.beginPath();g.arc(x,y,sz*(.35+pl*.8),0,7);g.fillStyle=rgba(headCol,.35*(1-pl));g.fill();g.beginPath();g.arc(x,y,sz*.36,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,sz*.24,0,7);g.fillStyle=headCol;g.fill()}
-    else{g.beginPath();g.arc(x,y,sz*.68,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=5*u;g.strokeStyle=headCol;g.stroke();
+    else{if(S.marker==='photo'){g.beginPath();g.arc(x,y,sz*.62+S.stw*u,0,7);g.fillStyle=S.stc;g.fill()}
       if(S.marker==='photo'&&S.mimg){g.save();g.beginPath();g.arc(x,y,sz*.62,0,7);g.clip();cover(g,S.mimg,x-sz*.62,y-sz*.62,sz*1.24,sz*1.24);g.restore()}
-      else{let m=head.mode;if(!m)for(let i=head.i;i<Math.min(P.length,head.i+4);i++)if(P[i].mode){m=P[i].mode;break}if(!m)for(let i=head.i;i>=0&&i>head.i-60;i--)if(P[i].mode){m=P[i].mode;break}g.font=`${sz*.8}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#000';g.fillText(S.marker==='emoji'?(S.emoji||'📍'):ICON[m||'car'],x,y+sz*.05)}}
+      else{let m=head.mode;if(!m)for(let i=head.i;i<Math.min(P.length,head.i+4);i++)if(P[i].mode){m=P[i].mode;break}if(!m)for(let i=head.i;i>=0&&i>head.i-60;i--)if(P[i].mode){m=P[i].mode;break}const c=sticker(S.marker==='emoji'?(S.emoji||'📍'):ICON[m||'car'],sz,S.stc,S.stw*u);g.drawImage(c,x-c.width/2,y-c.height/2)}}
     g.globalAlpha=1}
   /* foto di perhentian */
   for(const s of R.stops)if(s.on&&s.photo&&t>s.at&&t<s.until+.25){const k=Math.min(smooth((t-s.at)/.35),smooth((s.until+.25-t)/.3)),im=s.photo,ar=im.width/im.height,m=Math.min(W*.56,H*.34),w=ar>1?m:m*ar,h=ar>1?m/ar:m,b=16*u;g.save();const yy=py(s.y);g.translate(clamp(px(s.x),w/2+b+20*u,W-w/2-b-20*u),clamp(yy+S.msize*u+h/2+b,H*.3+h/2,H*.87-h/2));g.rotate(-.035);g.scale(.7+.3*k,.7+.3*k);g.globalAlpha=k;g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=40*u;g.shadowOffsetY=12*u;g.fillStyle='#fff';g.fillRect(-w/2-b,-h/2-b,w+2*b,h+2*b);g.shadowColor='transparent';g.drawImage(im,-w/2,-h/2,w,h);g.restore()}
   /* teks */
   const M=64*u,al=S.align,ax=al==='left'?M:al==='right'?W-M:W/2;g.textAlign=al;g.textBaseline='alphabetic';g.fillStyle=ink;
   const oa=S.intro?smooth(t/.6):1;let y=H>W?H*.06:M*.75;
-  if(S.title){const f=fitText(g,S.title,s=>font(S.font==='Overpass'?800:S.font==='Anton'||S.font==='DM Serif Display'?400:700,s),S.tsize*u,W-M*2,2);g.font=font(S.font==='Overpass'?800:S.font==='Anton'||S.font==='DM Serif Display'?400:700,f.size);g.globalAlpha=oa;for(const l of f.L){y+=f.size*.98;g.fillText(l,ax,y)}y+=f.size*.2}
+  if(S.title){const f=fitText(g,S.title,s=>font(S.font==='Overpass'?800:S.font==='Anton'||S.font==='DM Serif Display'?400:700,s),S.tsize*u,W-M*2,2);g.font=font(S.font==='Overpass'?800:S.font==='Anton'||S.font==='DM Serif Display'?400:700,f.size);g.globalAlpha=oa;const y0=y;let w=0;for(const l of f.L){y+=f.size*.98;g.fillText(l,ax,y);w=Math.max(w,g.measureText(l).width)}y+=f.size*.2;hit('title',al,ax,y0,y,w)}
   const body=S.font==='Anton'||S.font==='DM Serif Display'?'Overpass':S.font;
-  if(S.sub){const f=fitText(g,S.sub,s=>font(400,s,body),38*u,W-M*2,2);g.font=font(400,f.size,body);g.globalAlpha=oa*.9;for(const l of f.L){y+=f.size*1.25;g.fillText(l,ax,y)}}
+  if(S.sub){const f=fitText(g,S.sub,s=>font(400,s,body),S.ssize*u,W-M*2,2);g.font=font(400,f.size,body);g.globalAlpha=oa*.9;const y0=y;let w=0;for(const l of f.L){y+=f.size*1.25;g.fillText(l,ax,y);w=Math.max(w,g.measureText(l).width)}hit('sub',al,ax,y0,y+f.size*.3,w)}
   const by=H-(H>W?H*.055:M*.95),out=smooth((t-(F.T-F.outro+.5))/.6),nf=n=>Math.round(n).toLocaleString('id-ID');
-  if(out<1){g.globalAlpha=(1-out)*smooth((t-F.intro*.5)/.5);const big=54*u,L=[];g.font=font(700,big,body);
-    const d=S.sdate?fmtDay(dayKey(head.t,head.off)):'',k=S.skm?nf(head.s*(R.km<10?10:1))/(R.km<10?10:1):null,ks=S.skm?(R.km<10?(head.s).toFixed(1).replace('.',','):nf(head.s))+' km':'';
-    if(d&&ks){g.textAlign='left';g.fillText(d,M,by);g.textAlign='right';g.fillText(ks,W-M,by)}else if(d||ks)g.fillText(d||ks,ax,by);g.textAlign=al}
-  if(out>0){g.globalAlpha=out;const st=[S.skm&&nf(R.km)+' km',R.days+' hari',R.places>1&&R.places+' tempat'].filter(Boolean).join('  ·  ');let yy=by;if(S.stats){const f=fitText(g,st,s=>font(700,s,body),(S.close?40:54)*u,W-M*2,1);g.font=font(700,f.size,body);g.fillText(st,ax,yy);yy-=f.size*1.45}
-    if(S.close){const f=fitText(g,S.close,s=>font(S.font==='Anton'||S.font==='DM Serif Display'?400:700,s),62*u,W-M*2,2);g.font=font(S.font==='Anton'||S.font==='DM Serif Display'?400:700,f.size);for(const l of f.L.reverse()){g.fillText(l,ax,yy);yy-=f.size*1.08}}}
+  if(out<1){g.globalAlpha=(1-out)*smooth((t-F.intro*.5)/.5);const dk=dayKey(head.t,head.off),D=new Date(dk*864e5),o={tanggal:fmtDay(dk),hari:dk-R.d0+1,bulan:BLN[D.getUTCMonth()],tahun:D.getUTCFullYear(),km:R.km<10?head.s.toFixed(1).replace('.',','):nf(head.s)};
+    const a=S.sdate?fillTpl(S.dateTxt,o):'',b=S.skm?fillTpl(S.kmTxt,o):'',put=(k,s,al,x,mw)=>{const f=fitText(g,s,q=>font(700,q,body),S.isize*u,mw,1);g.font=font(700,f.size,body);g.textAlign=al;g.fillText(s,x,by);if(out<.5)hit(k,al,x,by-f.size,by+f.size*.3,g.measureText(s).width)},w=W-M*2;
+    if(a&&b){put('dateTxt',a,'left',M,w*.6);put('kmTxt',b,'right',W-M,w*.37)}else if(a||b)put(a?'dateTxt':'kmTxt',a||b,al,ax,w);g.textAlign=al}
+  if(out>0){g.globalAlpha=out;let yy=by;if(S.stats&&S.stat){const f=fitText(g,S.stat,s=>font(700,s,body),(S.close?.74:1)*S.isize*u,W-M*2,2);g.font=font(700,f.size,body);let w=0;const y1=yy+f.size*.3;for(const l of f.L.reverse()){g.fillText(l,ax,yy);w=Math.max(w,g.measureText(l).width);yy-=f.size*1.2}yy-=f.size*.25;if(out>.5)hit('stat',al,ax,yy+f.size*.45,y1,w)}
+    if(S.close){const wt=S.font==='Anton'||S.font==='DM Serif Display'?400:700,f=fitText(g,S.close,s=>font(wt,s),S.csize*u,W-M*2,4);g.font=font(wt,f.size);let w=0;const y1=yy+f.size*.3;for(const l of f.L.reverse()){g.fillText(l,ax,yy);w=Math.max(w,g.measureText(l).width);yy-=f.size*1.08}if(out>.5)hit('close',al,ax,yy+f.size*.1,y1,w)}}
   if(S.logo){const h=S.lgsize*u,w=h*S.logo.width/S.logo.height;g.globalAlpha=.95;g.drawImage(S.logo,W-w-M*.6,H>W?H*.022:M*.5,w,h)}
   g.globalAlpha=.62;g.font=`400 ${19*u}px Overpass`;g.textAlign='right';g.fillStyle=ink;g.fillText(S.map==='flat'?'Natural Earth':S.map==='sat'?'© Esri, Maxar, Earthstar Geographics':'OpenFreeMap © OpenMapTiles  Data © OpenStreetMap',W-18*u,H-14*u);g.globalAlpha=1;
 }
@@ -2322,12 +2357,12 @@ const PRE={
  'Atlas tua':{map:'vec',land:'#E8DDBD',water:'#A5C3BC',road:'#CDBB8E',green:'#D3D2A2',line:'#A9281D',line2:'#2E4E6B',text:'#38281A',scrim:'#EFE7CF',font:'DM Serif Display',glow:false},
  'Hitam putih':{map:'vec',land:'#242426',water:'#0C0C0D',road:'#444447',green:'#2A2A2C',line:'#FFFFFF',line2:'#9A9AA0',text:'#FFFFFF',scrim:'#000000',font:'Anton',glow:false},
  'Satelit':{map:'sat',land:'#35503A',water:'#16324A',road:'#6B7C68',green:'#2F4A34',line:'#FFC72C',line2:'#FF4D6D',text:'#FFFFFF',scrim:'#050A0E',font:'Overpass',glow:true}};
-const DEF={...PRE['Malam rimba'],color:'one',width:12,dash:false,ghost:false,marker:'auto',emoji:'🛵',msize:72,title:'',sub:'',close:'Sampai jumpa di jalan berikutnya',tsize:112,align:'left',labels:true,lsize:32,sdate:true,skm:true,stats:true,lgsize:80,dur:24,cam:'follow',zoom:0,pause:.7,even:false,intro:true,ratio:'9:16',res:'1080',fps:'30'};
+const DEF={...PRE['Malam rimba'],color:'one',width:12,dash:false,ghost:false,marker:'auto',emoji:'🛵',msize:84,stc:'#FFFFFF',stw:7,title:'',sub:'',close:'Sampai jumpa di jalan berikutnya',dateTxt:'{tanggal}',kmTxt:'{km} km',stat:'',ssize:38,csize:62,isize:54,tsize:112,align:'left',labels:true,lsize:32,sdate:true,skm:true,stats:true,lgsize:80,dur:24,cam:'follow',zoom:0,pause:.7,even:false,intro:true,ratio:'9:16',res:'1080',fps:'30'};
 let S={...DEF};try{const o=JSON.parse(localStorage.getItem('jejak-gaya')||'{}');for(const k in DEF)if(typeof o[k]===typeof DEF[k])S[k]=o[k]}catch(e){}
-S.title=S.sub='';
-let data=null,Rt=null,F=null,t=0,playing=false,dirty=true,busy=false,autoTxt={},music=null,trips=[],E=noEdits(),sources=[],rng=[0,0];
+S.title=S.sub=S.stat='';const OWN=['title','sub','stat'];
+let data=null,Rt=null,F=null,t=0,playing=false,dirty=true,busy=false,autoTxt={title:'',sub:'',stat:''},music=null,trips=[],E=noEdits(),sources=[],rng=[0,0];
 const cv=$('#cv'),g=cv.getContext('2d');
-const save=()=>{try{const o={};for(const k in DEF)if(k!=='title'&&k!=='sub')o[k]=S[k];localStorage.setItem('jejak-gaya',JSON.stringify(o))}catch(e){}};
+const save=()=>{try{const o={};for(const k in DEF)if(!OWN.includes(k))o[k]=S[k];localStorage.setItem('jejak-gaya',JSON.stringify(o))}catch(e){}};
 function say(m,ms=6000,act){const e=$('#msg');(document.body.classList.contains('home')?document.body:$('#stage')).append(e);e.style.position=document.body.classList.contains('home')?'fixed':'';e.textContent=m;if(act){const b=document.createElement('button');b.textContent=act[0];b.onclick=()=>{e.hidden=true;act[1]()};e.append(b)}e.hidden=!m;clearTimeout(say.t);if(m&&ms)say.t=setTimeout(()=>e.hidden=true,ms)}
 function dims(r=+S.res){const[a,b]=S.ratio.split(':').map(Number),k=r/Math.min(a,b),e=v=>Math.round(v*k/2)*2;return[e(a),e(b)]}
 function palOf(S){const p={land:S.land,water:S.water,road:S.road,green:S.green,border:mix(S.land,lum(S.land)>.5?'#000000':'#ffffff',.4)};p.key=Object.values(p).join('')+'|';return p}
@@ -2335,7 +2370,7 @@ function refresh(){S.pal=palOf(S);const[W,H]=dims(1080);if(cv.width!==W||cv.heig
 function sync(){for(const e of $$('input[data-k],select[data-k],textarea[data-k]')){const k=e.dataset.k;if(e.type==='checkbox')e.checked=S[k];else if(document.activeElement!==e||e.type==='range'||e.type==='color')e.value=S[k]}
  for(const s of $$('.seg'))for(const b of s.children)b.setAttribute('aria-pressed',S[s.dataset.k]===b.dataset.v);
  for(const b of $$('#presets button')){const p=PRE[b.dataset.p];b.setAttribute('aria-pressed',Object.keys(p).every(k=>S[k]===p[k]))}
- $('#mapcol').hidden=S.map==='sat';$('#lc2').hidden=S.color!=='grad';$('#lc1').hidden=S.color==='day';$('#emf').hidden=S.marker!=='emoji';$('#mpf').hidden=S.marker!=='photo';$('#zf').hidden=S.cam!=='follow';$('#lgf').hidden=$('#nologo').hidden=!S.logo;
+ $('#mapcol').hidden=S.map==='sat';$('#lc2').hidden=S.color!=='grad';$('#lc1').hidden=S.color==='day';$('#emf').hidden=S.marker!=='emoji';$('#mpf').hidden=S.marker!=='photo';$('#stf').hidden=S.marker==='dot';$('#zf').hidden=S.cam!=='follow';$('#lgf').hidden=$('#nologo').hidden=!S.logo;
  for(const[k,f]of[['dur',v=>v+' dtk'],['pause',v=>v.toFixed(1).replace('.',',')+' dtk']]){const s=$(`[data-k=${k}]`).previousElementSibling;let e=s.querySelector('em');if(!e){e=document.createElement('em');s.append(e)}e.textContent=f(S[k])}
  const[W,H]=dims();if(Rt)countStops();$('#einfo').textContent=`MP4, ${W} × ${H}, ${S.fps} fps, ${S.dur} detik${music?', dengan musik':''}. Biarkan tab ini terbuka sampai selesai.`}
 let rt;const later=()=>{clearTimeout(rt);rt=setTimeout(refresh,60)};
@@ -2364,8 +2399,8 @@ function setRange(a,b){if(a>b)[a,b]=[b,a];$('#d0').value=dayISO(a);$('#d1').valu
  rng=[a,b];t=0;rebuild()}
 /* susun ulang rute setelah data atau editan berubah */
 function rebuild(){const r=buildRoute(data,rng[0],rng[1],E);if(!r)return;
- Rt=r;const far=r.stops.reduce((m,s)=>{const d=hav(s,r.P[0]);return d>m.d?{d,n:s.name}:m},{d:1,n:''}),nt={title:r.near||!far.n?'Hari-hari di jalan':(r.stops[0].name===far.n?far.n:`${r.stops[0].name} ke ${far.n}`),sub:fmtRange(r.d0,r.d1)};
- for(const k in nt)if(!S[k]||S[k]===autoTxt[k])S[k]=nt[k];autoTxt=nt;
+ Rt=r;const far=r.stops.reduce((m,s)=>{const d=hav(s,r.P[0]);return d>m.d?{d,n:s.name}:m},{d:1,n:''}),nt={title:r.near||!far.n?'Hari-hari di jalan':(r.stops[0].name===far.n?far.n:`${r.stops[0].name} ke ${far.n}`),sub:fmtRange(r.d0,r.d1),stat:[Math.round(r.km).toLocaleString('id-ID')+' km',r.days+' hari',r.places>1&&r.places+' tempat'].filter(Boolean).join('  ·  ')};
+ for(const k in nt)if(S[k]===autoTxt[k])S[k]=nt[k];autoTxt=nt;
  $('#sum').innerHTML='<b></b><span></span>';$('#sum b').textContent=fmtRange(r.d0,r.d1);$('#sum span').textContent=`${Math.round(r.km).toLocaleString('id-ID')} km, ${r.days} hari, ${r.places} tempat`;listStops();refresh()}
 $('#trip').onchange=e=>{if(e.target.value)setRange(...e.target.value.split(',').map(Number))};
 for(const i of['#d0','#d1'])$(i).onchange=()=>{const a=Date.parse($('#d0').value)/864e5,b=Date.parse($('#d1').value)/864e5;if(isFinite(a)&&isFinite(b)){$('#trip').value='';setRange(a,b)}};
@@ -2382,16 +2417,25 @@ function changeLeg(s,m){const was=s.mode?'':s.auto;setLeg(s,m);rebuild();if(!m)r
  if(S.marker!=='auto')say('Armada diganti. Ikonnya terlihat jika penanda memakai Kendaraan.',8000,['Pakai Kendaraan',()=>{S.marker='auto';save();refresh()}]);
  else if(same.length)say(`${same.length} perjalanan lain masih ${MODES[was]}.`,9000,[`Ganti semua jadi ${MODES[m]}`,()=>{for(const q of same)setLeg(q,m);rebuild()}])}
 function listStops(){const u=$('#stops'),L=document.createDocumentFragment();Rt.stops.forEach((s,i)=>{
-  if(i){const l=document.createElement('li');l.className='leg'+(s.mode?' ed':'');const sel=document.createElement('select');modeOpts(sel,s.auto?`${ICON[s.auto]} ${MODES[s.auto]} (dari Linimasa)`:'Armada tidak tercatat');sel.value=s.mode;sel.setAttribute('aria-label',`Armada dari ${Rt.stops[i-1].name} ke ${s.name}`);sel.onchange=()=>changeLeg(s,sel.value);const k=document.createElement('span'),d=Math.max(0,s.s-Rt.stops[i-1].s);k.textContent=(d<10?d.toFixed(1).replace('.',','):Math.round(d).toLocaleString('id-ID'))+' km';l.append(document.createElement('i'),sel,k);L.append(l)}
+  if(i){const l=document.createElement('li');l.className='leg'+(s.mode?' ed':'');const sel=document.createElement('select');modeOpts(sel,s.auto?`${ICON[s.auto]} ${MODES[s.auto]} (dari Linimasa)`:'Armada tidak tercatat');sel.value=s.mode;sel.setAttribute('aria-label',`Armada dari ${Rt.stops[i-1].name} ke ${s.name}`);sel.onchange=()=>changeLeg(s,sel.value);const k=document.createElement('span'),d=Math.max(0,s.s-Rt.stops[i-1].s);k.textContent=(d<10?d.toFixed(1).replace('.',','):Math.round(d).toLocaleString('id-ID'))+' km';l.append(plus(i-1,`Tambah tempat antara ${Rt.stops[i-1].name} dan ${s.name}`),sel,k);L.append(l)}else L.append(endRow('first','Tambah tempat sebelum ini'))
   const li=document.createElement('li');li.className=s.on?'':'off';const c=document.createElement('input');c.type='checkbox';c.checked=s.on;c.className='ckb';c.style.cssText='width:18px;height:18px;accent-color:var(--sign)';c.setAttribute('aria-label','Tampilkan '+s.name);c.onchange=()=>{setOn(s,c.checked);li.className=s.on?'':'off';refresh()};
   const n=document.createElement('input');n.type='text';n.value=s.name;n.title=fmtDay(dayKey(s.t0,s.off));n.setAttribute('aria-label','Nama tempat');n.oninput=()=>{E.names[s.key]=n.value;for(const q of Rt.stops)if(q.key===s.key)q.name=n.value;dirty=true};n.onchange=rebuild;
   const w=document.createElement('div');w.className='row nw';w.style.gap='4px';const b=document.createElement('button');b.className='ph'+(s.photo?' has':'');b.textContent='Foto';b.setAttribute('aria-label',(s.photo?'Hapus foto ':'Tambah foto ')+s.name);if(s.photo)b.style.backgroundImage=`url(${s.url})`;b.onclick=()=>{if(s.photo){delete E.photo[s.id];rebuild()}else{phS=s;$('#phf').value='';$('#phf').click()}};w.append(b);
   if(s.man){const x=document.createElement('button');x.className='x';x.textContent='Hapus';x.setAttribute('aria-label','Hapus '+s.name);x.onclick=()=>{E.places=E.places.filter(p=>p.man!==s.man);E.modes=E.modes.filter(q=>q.a!==s.t0&&q.b!==s.t0);rebuild()};w.append(x)}
-  li.append(c,n,w);L.append(li)});u.replaceChildren(L)}
+  li.append(c,n,w);L.append(li)});L.append(endRow(Rt.stops.length-1,'Tambah tempat setelah ini'));const tb=u.closest('.tab'),y=tb.scrollTop;u.replaceChildren(L);tb.scrollTop=y}
+/* sisipkan tempat langsung di daftar */
+function plus(pos,label){const b=document.createElement('button');b.className='plus';b.textContent='+';b.title=label;b.setAttribute('aria-label',label);b.onclick=()=>insertAt(pos,b.closest('li'));return b}
+function endRow(pos,label){const l=document.createElement('li'),t=document.createElement('button');l.className='end';t.className='x';t.textContent=label;t.tabIndex=-1;t.onclick=()=>insertAt(pos,l);l.append(plus(pos,label),t);return l}
+function insertAt(pos,row){const old=$('#stops .ins');if(old){const same=old.previousElementSibling===row;old.remove();if(same)return}
+ const st=Rt.stops,A=st[pos==='first'?0:pos],B=st[pos==='first'?0:Math.min(pos+1,st.length-1)],li=document.createElement('li');li.className='ins';li.innerHTML='<input type="text" placeholder="Ketik nama tempat" aria-label="Nama tempat baru"><ul></ul><div class="row"><button class="x">Pilih di peta</button><button class="x">Batal</button></div>';row.after(li);
+ const q=li.querySelector('input'),u=li.querySelector('ul'),[m,c]=li.querySelectorAll('.row button');let to;const go=()=>{clearTimeout(to);if(q.value.trim().length>1)searchInto(u,q.value.trim(),(A.lat+B.lat)/2,(A.lng+B.lng)/2,(n,lat,lng)=>finish(addPlace(lat,lng,n,String(pos),'')))};
+ q.oninput=()=>{clearTimeout(to);sq++;if(q.value.trim().length>2)to=setTimeout(go,450);else u.innerHTML=''};q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}if(e.key==='Escape')li.remove()};c.onclick=()=>li.remove();m.onclick=()=>{li.remove();openPick(String(pos),A,B)};q.focus();li.scrollIntoView({block:'nearest'})}
+function finish(s){if(!s)return;setPlay(false);t=Math.min(F.T,s.at+.4);dirty=true;say(`${s.name} ditambahkan.`)}
 /* tambah tempat manual */
 let pc=null,pdirty=false,manId=0;const pcv=$('#pcv'),pg=pcv.getContext('2d');
-$('#addp').onclick=()=>{const b=Rt.bb,all=Math.min(Math.log2(pcv.width*.8/256/Math.max(b[2]-b[0],1e-7)),Math.log2(pcv.height*.8/256/Math.max(b[3]-b[1],1e-7)),15);pc={x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,z:all};
- $('#pq').value=$('#pn').value='';$('#pres').innerHTML='';modeOpts($('#pmode'),'Ikuti Linimasa');const p=$('#pos');p.innerHTML='';const o=(v,t)=>{const e=document.createElement('option');e.value=v;e.textContent=t;p.append(e)};o('auto','Otomatis, sesuai rute');o('first','Paling awal');Rt.stops.forEach((s,i)=>o(i,`Setelah ${s.name}, ${fmtDay(dayKey(s.t0,s.off))}`));$('#dlg').showModal();pdirty=true};
+$('#addp').onclick=()=>openPick('auto');
+function openPick(pos,A,B){const b=A?[Math.min(A.x,B.x)-1e-5,Math.min(A.y,B.y)-1e-5,Math.max(A.x,B.x)+1e-5,Math.max(A.y,B.y)+1e-5]:Rt.bb,all=Math.min(Math.log2(pcv.width*.8/256/Math.max(b[2]-b[0],1e-7)),Math.log2(pcv.height*.8/256/Math.max(b[3]-b[1],1e-7)),15);pc={x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,z:all};
+ $('#pq').value=$('#pn').value='';$('#pres').innerHTML='';modeOpts($('#pmode'),'Ikuti Linimasa');const p=$('#pos');p.innerHTML='';const o=(v,t)=>{const e=document.createElement('option');e.value=v;e.textContent=t;p.append(e)};o('auto','Otomatis, sesuai rute');o('first','Paling awal');Rt.stops.forEach((s,i)=>o(i,`Setelah ${s.name}, ${fmtDay(dayKey(s.t0,s.off))}`));p.value=pos;$('#dlg').showModal();pdirty=true}
 function drawPick(){pdirty=false;const W=pcv.width,H=pcv.height,sc=256*2**pc.z,X=x=>(x-pc.x)*sc+W/2,Y=y=>(y-pc.y)*sc+H/2;pg.setTransform(1,0,0,1,0,0);drawMap(pg,W,H,pc,S);pg.lineJoin=pg.lineCap='round';pg.beginPath();Rt.P.forEach((p,i)=>i?pg.lineTo(X(p.x),Y(p.y)):pg.moveTo(X(p.x),Y(p.y)));pg.strokeStyle=S.scrim;pg.lineWidth=10;pg.stroke();pg.strokeStyle=S.line;pg.lineWidth=5;pg.stroke();
  pg.font='700 21px Overpass';pg.textAlign='center';const seen=[];for(const s of Rt.stops){const x=X(s.x),y=Y(s.y);if(x<0||x>W||y<0||y>H)continue;pg.beginPath();pg.arc(x,y,7,0,7);pg.fillStyle=S.text;pg.fill();if(seen.some(q=>Math.abs(q[0]-x)<120&&Math.abs(q[1]-y)<30))continue;seen.push([x,y]);pg.lineWidth=6;pg.strokeStyle=S.scrim;pg.strokeText(s.name,x,y-15);pg.fillText(s.name,x,y-15)}}
 {const ps=new Map();let dist=0;pcv.onpointerdown=e=>{pcv.setPointerCapture(e.pointerId);ps.set(e.pointerId,[e.offsetX,e.offsetY]);dist=0};pcv.onpointerup=pcv.onpointercancel=e=>{ps.delete(e.pointerId);dist=0};
@@ -2401,9 +2445,10 @@ function zoomP(d){pc.z=clamp(pc.z+d,2,18);pdirty=true}$('#zi').onclick=()=>zoomP
 pcv.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();const q=40/(256*2**pc.z);pc.x+=m[0]*q;pc.y+=m[1]*q;pdirty=true}};
 const goP=(lat,lng,name,z=15)=>{pc={x:mx(lng),y:my(lat),z};if(name)$('#pn').value=name;pdirty=true};
 function coordOf(q){const m=/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(q)||/@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(q)||/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(q);return m&&Math.abs(m[1])<85&&Math.abs(m[2])<=180?[+m[1],+m[2]]:null}
-let sq=0;async function findP(){const q=$('#pq').value.trim(),u=$('#pres'),id=++sq;if(!q)return;const c=coordOf(q);u.innerHTML='';if(c)return goP(c[0],c[1],'');
- const row=(n,sub,lat,lng,z)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');b.type='button';b.textContent=n;s.textContent=sub;b.append(s);b.onclick=()=>{goP(lat,lng,n,z);u.innerHTML=''};li.append(b);u.append(li)},note=t=>{const li=document.createElement('li');li.className='note';li.textContent=t;u.append(li)};note('Mencari…');
- const lat=(Math.atan(Math.sinh(Math.PI*(1-2*pc.y)))/rad),lng=((pc.x*360)%360+360)%360-180;let ok=[];
+let sq=0;function findP(){const q=$('#pq').value.trim();if(q)searchInto($('#pres'),q,Math.atan(Math.sinh(Math.PI*(1-2*pc.y)))/rad,((pc.x*360)%360+360)%360-180,(n,lat,lng,z)=>goP(lat,lng,n,z))}
+async function searchInto(u,q,lat,lng,pick){const id=++sq,c=coordOf(q);u.innerHTML='';if(c)return pick('',c[0],c[1],15);
+ const row=(n,sub,lat,lng,z)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');b.type='button';b.textContent=n;s.textContent=sub;b.append(s);b.onclick=()=>{u.innerHTML='';pick(n,lat,lng,z)};li.append(b);u.append(li)},note=t=>{const li=document.createElement('li');li.className='note';li.textContent=t;u.append(li)};note('Mencari…');
+ let ok=[];
  try{const r=await fetch(`https://photon.komoot.io/api/?limit=6&lat=${lat.toFixed(1)}&lon=${lng.toFixed(1)}&q=${encodeURIComponent(q)}`,{signal:AbortSignal.timeout(9000)});if(r.ok)ok=(await r.json()).features.filter(f=>f.properties.name)}catch(e){ok=null}
  if(id!==sq)return;u.innerHTML='';if(ok&&ok.length)for(const f of ok){const p=f.properties;row(p.name,[...new Set([p.street,p.city,p.county,p.state,p.country])].filter(x=>x&&x!==p.name).slice(0,3).join(', '),f.geometry.coordinates[1],f.geometry.coordinates[0],/city|state|county/.test(p.type)?11:15)}
  else{const l=q.toLowerCase(),h=CITIES.filter(c=>c[0].toLowerCase().includes(l)).slice(0,6);for(const c of h)row(c[0],'Kota',c[1],c[2],11);if(!h.length)note(ok?'Tidak ditemukan. Coba nama lain, atau geser peta ke tempatnya.':'Pencarian tidak bisa dihubungi. Geser peta ke tempatnya, atau tempel koordinat.')}}
@@ -2415,7 +2460,7 @@ function addPlace(lat,lng,name,pos,mode){const src=rangePts(data,rng[0],rng[1],E
   if(tb===1/0&&hav(L,m)<best){t=L.t+1000;o=L}else if(bi<0){t=(ta+tb)/2;o=A}else{t=(src[bi].t+src[bi+1].t)/2;o=src[bi];md=src[bi+1].mode||''}}
  const man=++manId;E.places.push({lat,lng,t,off:o.off,mode:md,man,name:name||cityOf(m)||'Tempat baru',day:clamp(dayKey(t,o.off),rng[0],rng[1])});rebuild();
  const s=Rt.stops.find(q=>q.man===man);if(mode&&s&&s.legA!=null){setLeg(s,mode);rebuild()}return Rt.stops.find(q=>q.man===man)}
-$('#pok').onclick=()=>{const lat=Math.atan(Math.sinh(Math.PI*(1-2*pc.y)))/rad,lng=((pc.x*360)%360+360)%360-180;const s=addPlace(lat,lng,$('#pn').value.trim(),$('#pos').value,$('#pmode').value);$('#dlg').close();if(s){setPlay(false);t=Math.min(F.T,s.at+.4);dirty=true;say(`${s.name} ditambahkan.`)}};
+$('#pok').onclick=()=>{const lat=Math.atan(Math.sinh(Math.PI*(1-2*pc.y)))/rad,lng=((pc.x*360)%360+360)%360-180;const s=addPlace(lat,lng,$('#pn').value.trim(),$('#pos').value,$('#pmode').value);$('#dlg').close();finish(s)};
 async function img(f,m=1600){let b=await createImageBitmap(f);const k=Math.min(1,m/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,b.width*k);c.height=Math.max(1,b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c}
 const pick=(id,fn)=>$(id).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await fn(f)}catch(x){say('File ini tidak bisa dibuka browser. Coba format lain, misalnya JPG, PNG, atau MP3.')}e.target.value=''};
 pick('#phf',async f=>{const c=await img(f);const id=phS.id;E.photo[id]={c,url:c.toDataURL('image/jpeg',.6)};E.on[id]=true;rebuild();const q=Rt.stops.find(s=>s.id===id);if(q)t=q.at+.6;playing=false;dirty=true});
@@ -2429,13 +2474,31 @@ $('#nomus').onclick=()=>{music=null;au.pause();$('#mname').textContent='Belum ad
 const playAu=()=>{if(music){au.currentTime=t%music.buf.duration;au.play().catch(()=>{})}};
 /* putar */
 const ic=p=>p?'<svg width="16" height="18" fill="currentColor" aria-hidden="true"><path d="M1 0h5v18H1zM10 0h5v18h-5z"/></svg>':'<svg width="18" height="20" fill="currentColor" aria-hidden="true"><path d="M3 0 18 10 3 20z"/></svg>';
-function setPlay(p){playing=p;$('#play').innerHTML=ic(p);$('#play').setAttribute('aria-label',p?'Jeda':'Putar');if(p){if(F&&t>=F.T-.05)t=0;playAu()}else au.pause()}
+function setPlay(p){playing=p;if(p)closeTe();$('#play').innerHTML=ic(p);$('#play').setAttribute('aria-label',p?'Jeda':'Putar');if(p){if(F&&t>=F.T-.05)t=0;playAu()}else au.pause()}
 $('#play').onclick=()=>setPlay(!playing);$('#seek').oninput=e=>{if(F){t=e.target.value/1000*F.T;dirty=true;if(playing)playAu()}};
-addEventListener('keydown',e=>{if(e.code==='Space'&&F&&!$('#dlg').open&&!document.body.classList.contains('home')&&!/INPUT|TEXTAREA|SELECT|BUTTON|VIDEO|SUMMARY/.test(e.target.tagName)){e.preventDefault();setPlay(!playing)}});
+addEventListener('keydown',e=>{if(e.code==='Space'&&F&&!$('dialog[open]')&&!document.body.classList.contains('home')&&!/INPUT|TEXTAREA|SELECT|BUTTON|VIDEO|SUMMARY/.test(e.target.tagName)){e.preventDefault();setPlay(!playing)}});
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');Tiles.onload=()=>dirty=pdirty=true;
+/* ubah teks langsung di pratinjau */
+const TN={title:'Judul',sub:'Baris kedua',close:'Kalimat penutup',stat:'Ringkasan penutup',dateTxt:'Kiri bawah',kmTxt:'Kanan bawah',stop:'Nama tempat'},te=$('#te'),ta=te.querySelector('textarea');let tk=null;
+const hitAt=e=>{if(!F||!F.hits||busy)return null;const k=cv.width/cv.clientWidth,x=e.offsetX*k,y=e.offsetY*k,p=12;return[...F.hits].reverse().find(h=>x>h.x-p&&x<h.x+h.w+p&&y>h.y-p&&y<h.y+h.h+p)};
+cv.onmousemove=e=>{cv.style.cursor=hitAt(e)?'text':''};
+cv.onclick=e=>{const h=hitAt(e);closeTe();if(!h)return;setPlay(false);tk=h;te.querySelector('span').textContent=TN[h.k];te.querySelector('.note').textContent=/Txt/.test(h.k)?'Bisa memakai {tanggal}, {hari}, {bulan}, {tahun}, {km}.':'';ta.value=h.k==='stop'?h.s.name:S[h.k];te.hidden=false;
+ const st=$('#stage').getBoundingClientRect(),c=cv.getBoundingClientRect(),k=c.width/cv.width,below=c.top-st.top+(h.y+h.h)*k+10,H=te.offsetHeight;te.style.left=clamp(c.left-st.left+h.x*k,0,Math.max(0,st.width-te.offsetWidth))+'px';te.style.top=Math.max(0,below+H>st.height?c.top-st.top+h.y*k-H-10:below)+'px';ta.focus();ta.select()};
+function closeTe(){if(te.hidden)return;te.hidden=true;if(tk&&tk.k==='stop'&&tk.ch)rebuild();tk=null}
+ta.oninput=()=>{if(!tk)return;if(tk.k==='stop'){tk.ch=1;const key=tk.s.key;E.names[key]=ta.value;for(const q of Rt.stops)if(q.key===key)q.name=ta.value;dirty=true}else{S[tk.k]=ta.value;save();later()}};
+ta.onkeydown=e=>{if(e.key==='Escape'||(e.key==='Enter'&&(!e.shiftKey||tk.k==='stop'))){e.preventDefault();closeTe()}};
+{const[a,b]=te.querySelectorAll('button');a.onclick=()=>{ta.value='';ta.oninput();closeTe()};b.onclick=closeTe}
+document.addEventListener('pointerdown',e=>{if(!te.hidden&&!te.contains(e.target)&&e.target!==cv)closeTe()});
+/* saat kolom teks dipilih, pratinjau pindah ke bagian yang sedang diubah */
+document.addEventListener('focusin',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!F||!k)return;const to=/^(close|stat|csize)$/.test(k)?F.T-.1:/^(title|sub|tsize|ssize)$/.test(k)&&t<.7?F.intro:/^(dateTxt|kmTxt)$/.test(k)&&(t<F.intro||t>F.T-F.outro)?F.intro+(F.T-F.intro-F.outro)*.4:null;if(to!=null){setPlay(false);t=to;dirty=true}});
+$('#autot').onclick=()=>{Object.assign(S,autoTxt,{close:DEF.close,dateTxt:DEF.dateTxt,kmTxt:DEF.kmTxt});save();refresh()};
+/* tutorial */
+const tutOS=o=>{for(const b of $$('.seg2 button'))b.setAttribute('aria-pressed',b.dataset.o===o);for(const d of $$('[data-p]'))if(d.parentNode.id==='tut')d.hidden=d.dataset.p!==o};tutOS(/iPhone|iPad/.test(navigator.userAgent)?'i':'a');
+for(const b of $$('.seg2 button'))b.onclick=()=>tutOS(b.dataset.o);for(const b of $$('.tutb'))b.onclick=()=>{setPlay(false);$('#tut').showModal();$('#tut').scrollTop=0};
+$('#tx').onclick=()=>$('#tut').close();$('#tut').onclick=e=>{if(e.target.id==='tut'){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};$('#tp').onclick=()=>{$('#tut').close();$('#json').click()};
 /* contoh video di beranda */
 let HF=null,HR=null,HS=null,ht=0,hi=0;const hg=$('#hcv').getContext('2d'),HT=['Malam rimba','Siang','Laut dalam','Atlas tua'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function homeNext(){HS={...DEF,...PRE[HT[hi++%HT.length]],dur:16,title:'Jakarta ke Denpasar',sub:'10 – 16 Agu 2026'};HS.pal=palOf(HS);HF=buildFilm(HR,HS,540,960);ht=0}
+function homeNext(){HS={...DEF,...PRE[HT[hi++%HT.length]],dur:16,title:'Jakarta ke Denpasar',sub:'10 – 16 Agu 2026',stat:'2.123 km  ·  7 hari  ·  6 tempat'};HS.pal=palOf(HS);HF=buildFilm(HR,HS,540,960);ht=0}
 function homeFrame(d){if(calm){if(ht)return;ht=HF.T-.1}else if((ht+=d)>HF.T+.6)homeNext();render(hg,HF,HS,Math.min(ht,HF.T))}
 let lt=0;function loop(n){const dt=Math.min(.1,(n-lt)/1000);lt=n;if(document.body.classList.contains('home')){if(HF)homeFrame(dt);return requestAnimationFrame(loop)}if($('#dlg').open&&pdirty)drawPick();if(F&&!busy){if(playing){t+=dt;if(t>=F.T){t=F.T;setPlay(false)}dirty=true}if(dirty){dirty=false;render(g,F,S,t);$('#seek').value=t/F.T*1000;$('#clock').textContent=mmss(t)+' / '+mmss(F.T)}}requestAnimationFrame(loop)}
 /* ekspor */
@@ -2468,7 +2531,7 @@ async function exportVideo(){
 }
 $('#exp').onclick=exportVideo;$('#cancel').onclick=()=>stop=true;
 $('#shot').onclick=async()=>{if(!F)return;const[W,H]=dims(),c=document.createElement('canvas');c.width=W;c.height=H;await settle(c.getContext('2d'),buildFilm(Rt,S,W,H),S,t);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='jejak.png';a.click()})};
-$('#reset').onclick=()=>{const k={title:S.title,sub:S.sub,mimg:S.mimg,logo:S.logo};S={...DEF,...k};save();refresh()};
+$('#reset').onclick=()=>{const k={title:S.title,sub:S.sub,stat:S.stat,mimg:S.mimg,logo:S.logo};S={...DEF,...k};save();refresh()};
 /* contoh perjalanan, format sama dengan ekspor HP */
 function sample(){const W=[['Jakarta',-6.2,106.82,1],[,-6.38,107.17],[,-6.55,107.44],['Bandung',-6.91,107.61,1],[,-7.0,107.9],[,-7.33,108.2],[,-7.36,108.7],[,-7.43,109.24],[,-7.72,109.9],['Yogyakarta',-7.8,110.37,1],[,-7.57,110.82],[,-7.4,111.45],[,-7.55,112.2],['Surabaya',-7.26,112.75,1],[,-7.65,112.9],[,-7.75,113.4],[,-7.7,114],['Banyuwangi',-8.21,114.37,1],[,-8.36,114.62],[,-8.52,115.0],['Denpasar',-8.67,115.21,1]];
  const seg=[],p=(a,b)=>`${a.toFixed(6)}°, ${b.toFixed(6)}°`,iso=q=>new Date(q+252e5).toISOString().replace('Z','+07:00');let q=Date.parse('2026-08-10T00:00:00Z');const visit=(w,h)=>{seg.push({startTime:iso(q),endTime:iso(q+=h*36e5),visit:{topCandidate:{placeLocation:{latLng:p(w[1],w[2])}}}})};
